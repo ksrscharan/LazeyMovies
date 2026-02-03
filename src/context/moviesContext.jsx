@@ -29,7 +29,6 @@ const MovieContext = createContext(null);
 export function MovieProvider({ children }) {
   const [state, dispatch] = useReducer(movieReducer, initialState);
 
-  /* 5️⃣ Action Creators (Redux-style) */
   const setIntent = (intent) =>
     dispatch({ type: "SET_INTENT", payload: intent });
 
