@@ -1,15 +1,64 @@
 @import url('https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&family=Hammersmith+One&display=swap');
+
 .hammersmith-one-regular {
   font-family: "Hammersmith One", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
-
-
-*{
-  /* font-family: "Bitcount Prop Single", sans-serif; */
+* {
   font-family: "Hammersmith One", sans-serif;
 }
+
 .bitcount {
   font-family: "Bitcount Prop Single", sans-serif;
+}
+
+.animate-color-change {
+  animation: color-loop 15s ease-in-out infinite;
+}
+
+.c-grad {
+  animation: col-grad 15s ease-in-out infinite;
+}
+
+@keyframes col-grad {
+  0% {
+    color: #3b82f6;
+  }
+  25% {
+    color: #91a6c7;
+  }
+  50% {
+    color: #0950c2;
+  }
+  75% {
+    color: #143a77;
+  }
+  100% {
+    color: #3b82f6;
+  }
+}
+
+@keyframes color-loop {
+  0% {
+    background-color: #3b82f6;
+    transform: translateX(0%) translateY(0%);
+  }
+
+  25% {
+    background-color: #91a6c7;
+    transform: translateX(100%) translateY(0%);
+  }
+  50% {
+    background-color: #0950c2;
+    transform: translateX(100%) translateY(100%);
+  }
+  75% {
+    background-color: #143a77;
+    transform: translateX(0%) translateY(100%);
+  }
+  100% {
+    background-color: #3b82f6;
+    transform: translateX(0%) translateY(0%);
+  }
 }
