@@ -17,8 +17,7 @@ function App() {
 
     return (
         <div className="relative min-h-screen w-full bg-[#0a0a0c] text-white selection:bg-rose-500 selection:text-white overflow-x-hidden font-sans">
-            
-            {/* Ambient Animated Glassmorphic Orbs Background */}
+
             <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
                 <div className="absolute -top-20 -left-20 w-[30rem] h-[30rem] bg-rose-600/30 rounded-full blur-[120px] animate-pulse" style={{ animationDuration: '8s' }} />
                 <div className="absolute top-10 -right-20 w-[35rem] h-[35rem] bg-orange-500/25 rounded-full blur-[140px] animate-pulse" style={{ animationDuration: '10s' }} />
@@ -27,39 +26,34 @@ function App() {
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0a0c]/40 to-[#0a0a0c]/90" />
             </div>
 
-            {/* Main Interactive Glass Container */}
-            <main className="relative z-10 flex min-h-screen flex-col items-center justify-start px-4 py-12 gap-6 max-w-7xl mx-auto">
-                
-                {/* Header Title */}
-                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-center drop-shadow-md">
+            <main className="relative z-10 flex min-h-screen flex-col items-center justify-start px-4 py-12 max-w-7xl mx-auto">
+
+                <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-center drop-shadow-md mt-5">
                     Lazey <AuroraText colors={["#f97316", "#ef4444", "#ec4899", "#f43f5e"]}>Movies</AuroraText>
                 </h1>
+                <div className="flex justify-center items-center mb-8">
+                    <TextAnimate className="text-3xl sm:text-5xl md:text-2xl font-medium text-zinc-300 text-center" animation="blurInUp" by="character" once={true} duration={1.5}>
+                        Watch Movies Based on
+                    </TextAnimate> &nbsp;&nbsp;
 
-                {/* Animated Subtitle */}
-                <TextAnimate className="text-lg sm:text-xl md:text-2xl font-medium text-zinc-300 text-center" animation="blurInUp" by="character" once={true} duration={1.5}>
-                    Watch Movie Based on
-                </TextAnimate>
+                    <WordRotate
+                        className="text-3xl sm:text-5xl md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-rose-500 to-pink-500 drop-shadow-sm"
+                        words={["Mood", "Taste", "Ambience"]}
+                    />
 
-                {/* Rotating Mood Words */}
-                <WordRotate 
-                    className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-rose-500 to-pink-500 drop-shadow-sm" 
-                    words={["Mood", "Taste", "Ambience"]} 
-                />
-
-                {/* Glassmorphic Input Box */}
-                <div className="w-full max-w-2xl px-2 mt-2">
-                    <Input 
-                        className="w-full h-14 text-lg bg-zinc-900/50 backdrop-blur-md border border-white/10 rounded-2xl px-6 text-white placeholder-zinc-400 focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 transition-all shadow-xl" 
-                        placeholder="What's your Mood?" 
-                        onChange={(e) => setUserInput(e.target.value)} 
+                </div>
+                <div className="w-full max-w-2xl px-2 mt-6">
+                    <Input
+                        className="outline-none w-full h-14 text-lg bg-zinc-900/50 backdrop-blur-md border border-white/10 rounded-2xl px-6 text-white placeholder-zinc-400 focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 transition-all shadow-xl"
+                        placeholder="What's your Mood?"
+                        onChange={(e) => setUserInput(e.target.value)}
                     />
                 </div>
 
-                {/* Recommendations Trigger Button */}
                 <div className="mt-2">
                     <RainbowButton
                         variant="default"
-                        className="shadow-lg shadow-rose-500/20 hover:shadow-rose-500/40 transition-shadow"
+                        className="shadow-lg shadow-rose-500/20 hover:shadow-rose-500/40 transition-shadow text-xl font-extrabold text-zinc-400"
                         onClick={async () => {
                             const userIntent = await getRecommendations(userInput);
                             setIntent(userIntent);
@@ -72,7 +66,6 @@ function App() {
                     </RainbowButton>
                 </div>
 
-                {/* Dynamic Intent Message Banner */}
                 {intent && (
                     <div className="mt-4 p-4 max-w-2xl w-full text-center bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl text-zinc-200">
                         {intent.mood === "happy" && <TextAnimate animation='blurInUp'>Since you’re riding a high, let’s keep that momentum rolling with these feel-good hits</TextAnimate>}
@@ -86,7 +79,6 @@ function App() {
                     </div>
                 )}
 
-                {/* Horizontally Scrollable Movie Cards Container */}
                 {movies && movies.length > 0 && (
                     <div className="w-full mt-6 p-4 bg-white/[0.02] backdrop-blur-2xl border border-white/10 rounded-3xl shadow-2xl">
                         <div className="flex gap-6 overflow-x-auto pb-4 pt-2 px-2 snap-x snap-mandatory scrollbar-thin scrollbar-thumb-rose-500/30 scrollbar-track-transparent">
