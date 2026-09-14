@@ -31,16 +31,21 @@ function App() {
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-center drop-shadow-md mt-5">
                     Lazey <AuroraText colors={["#f97316", "#ef4444", "#ec4899", "#f43f5e"]}>Movies</AuroraText>
                 </h1>
-                <div className="flex justify-center items-center mb-8">
-                    <TextAnimate className="text-3xl sm:text-5xl md:text-2xl font-medium text-zinc-300 text-center" animation="blurInUp" by="character" once={true} duration={1.5}>
+                <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 mb-8 text-center">
+                    <TextAnimate
+                        className="text-2xl sm:text-3xl md:text-5xl font-medium text-zinc-300"
+                        animation="blurInUp"
+                        by="character"
+                        once={true}
+                        duration={1.5}
+                    >
                         Watch Movies Based on
-                    </TextAnimate> &nbsp;&nbsp;
+                    </TextAnimate>
 
                     <WordRotate
-                        className="text-3xl sm:text-5xl md:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-rose-500 to-pink-500 drop-shadow-sm"
+                        className="text-2xl sm:text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-rose-500 to-pink-500 drop-shadow-sm"
                         words={["Mood", "Taste", "Ambience"]}
                     />
-
                 </div>
                 <div className="w-full max-w-2xl px-2 mt-6">
                     <Input
